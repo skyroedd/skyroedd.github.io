@@ -8,10 +8,19 @@
 // Filled in at build time (vite.config.ts) with every built file: each build
 // gets its own cache, and every screen (the note editor, the backup tools…)
 // opens offline even if it was never opened online first.
-const BUILD = '25c804a28a74';
-const PRECACHE = ["./assets/Backups-BQDj-YdT.js","./assets/NoteEditor-zYqV8Kpp.js","./assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2","./assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff","./assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff","./assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2","./assets/eb-garamond-latin-400-italic-CDFyLPXJ.woff","./assets/eb-garamond-latin-400-italic-DSEbMgZu.woff2","./assets/eb-garamond-latin-400-normal-BCNrxLz_.woff2","./assets/eb-garamond-latin-400-normal-maQnHeKB.woff","./assets/eb-garamond-latin-500-normal-DZU8xF9o.woff","./assets/eb-garamond-latin-500-normal-DehAIUv0.woff2","./assets/index-BpdTn9To.js","./assets/index-CajwP1zC.css","./assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2","./assets/inter-cyrillic-wght-normal-DqGufNeO.woff2","./assets/inter-greek-ext-wght-normal-DlzME5K_.woff2","./assets/inter-greek-wght-normal-CkhJZR-_.woff2","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","./assets/rolldown-runtime-WkwZ5CU-.js","./assets/signing-DSEGVQE8.js"];
+const BUILD = '51d82dc74d89';
+const PRECACHE = ["./assets/Backups-Dz1OvRPl.js","./assets/NoteEditor-BVOss2a6.js","./assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2","./assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff","./assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff","./assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2","./assets/eb-garamond-latin-400-italic-CDFyLPXJ.woff","./assets/eb-garamond-latin-400-italic-DSEbMgZu.woff2","./assets/eb-garamond-latin-400-normal-BCNrxLz_.woff2","./assets/eb-garamond-latin-400-normal-maQnHeKB.woff","./assets/eb-garamond-latin-500-normal-DZU8xF9o.woff","./assets/eb-garamond-latin-500-normal-DehAIUv0.woff2","./assets/index-B0plJfs3.css","./assets/index-D7gZm-CT.js","./assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2","./assets/inter-cyrillic-wght-normal-DqGufNeO.woff2","./assets/inter-greek-ext-wght-normal-DlzME5K_.woff2","./assets/inter-greek-wght-normal-CkhJZR-_.woff2","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","./assets/rolldown-runtime-WkwZ5CU-.js","./assets/signing-DSEGVQE8.js"];
 const CACHE = `beecastle-${BUILD}`;
-const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const SHELL = [
+  './',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apps/lotion.svg',
+  './icons/apps/weak.svg',
+  './icons/apps/badreads.svg',
+  './icons/apps/beecastle.svg',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...SHELL, ...PRECACHE])));

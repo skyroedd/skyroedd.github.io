@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="beecastle-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6a8c4c"/><stop offset="1" stop-color="#2b4121"/>
+    </linearGradient>
+    <radialGradient id="beecastle-light" cx="0.28" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  <filter id="beecastle-lift" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.22"/>
+  </filter></defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#beecastle-bg)"/><rect width="1024" height="1024" rx="228" fill="url(#beecastle-light)"/>
+  <g filter="url(#beecastle-lift)">
+      <path fill="#f2bf4f" stroke="#f2bf4f" stroke-width="56" stroke-linejoin="round"
+        d="M512 242 L746 377 L746 647 L512 782 L278 647 L278 377 Z"/>
+      <path fill="#2f4625" fill-rule="evenodd" d="
+        M392 638 V482 h44 v32 h34 V406 h26 v28 h32 v-28 h26 V514 h34 v-32 h44 V638 Z
+        M488 638 v-54 a24 24 0 0 1 48 0 v54 Z"/></g>
+</svg>

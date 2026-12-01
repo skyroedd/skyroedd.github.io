@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="lotion-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f9a8a"/><stop offset="1" stop-color="#17504c"/>
+    </linearGradient>
+    <radialGradient id="lotion-light" cx="0.28" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  <filter id="lotion-lift" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.22"/>
+  </filter></defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#lotion-bg)"/><rect width="1024" height="1024" rx="228" fill="url(#lotion-light)"/>
+  <g filter="url(#lotion-lift)">
+      <g fill="#fbf6ea">
+        <path opacity="0.62" d="M512 700 C432 708 330 690 252 616 C352 586 446 618 512 700 Z"/>
+        <path opacity="0.62" d="M512 700 C592 708 694 690 772 616 C672 586 578 618 512 700 Z"/>
+        <path opacity="0.82" d="M512 700 C410 676 334 588 318 452 C428 476 498 566 512 700 Z"/>
+        <path opacity="0.82" d="M512 700 C614 676 690 588 706 452 C596 476 526 566 512 700 Z"/>
+        <path d="M512 296 C590 368 618 488 512 700 C406 488 434 368 512 296 Z"/>
+        <rect x="372" y="744" width="280" height="30" rx="15" opacity="0.62"/>
+      </g></g>
+</svg>
