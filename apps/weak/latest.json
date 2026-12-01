@@ -1,9 +1,9 @@
 {
   "app": "weak",
-  "versionName": "0.1.3",
-  "versionCode": 1003,
-  "apk": "weak-0.1.3.apk",
-  "sha256": "9d914744c25669dab61d7a869822d039b7d9742d1a0a5c3bd923e00efdc0e213",
-  "size": 22763458,
-  "publishedAt": "2026-12-01T10:25:12Z"
+  "versionName": "0.1.4",
+  "versionCode": 1004,
+  "apk": "weak-0.1.4.apk",
+  "sha256": "61316144f049565b9b8f7f4602bfaee5fbb16510d510d8bbe5499e6416944560",
+  "size": 22898682,
+  "publishedAt": "2026-12-01T14:16:16Z"
 }
