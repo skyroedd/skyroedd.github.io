@@ -1,9 +1,9 @@
 {
   "app": "lotion",
-  "versionName": "0.1.12",
-  "versionCode": 1012,
-  "apk": "lotion-0.1.12.apk",
-  "sha256": "d1ab9f8f77e7abaecbe1949802020638b69481765fc881daa0eac15b17262851",
+  "versionName": "0.2.0",
+  "versionCode": 2000,
+  "apk": "lotion-0.2.0.apk",
+  "sha256": "b4801e98f4e03db4b1b8f32385d48c696e906fc870d7e65b075e71b0a62e709c",
   "size": 24829474,
-  "publishedAt": "2026-12-05T12:26:32Z"
+  "publishedAt": "2026-12-05T14:09:56Z"
 }
