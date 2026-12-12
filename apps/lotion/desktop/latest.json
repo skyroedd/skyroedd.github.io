@@ -1,15 +1,15 @@
 {
   "app": "lotion",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "windows": {
-    "name": "lotion-0.3.0-windows-x64-setup.exe",
-    "sha256": "ee9583dbf8b989d183fd93922974192f42e93b85992db744bbd994eace8478ad",
-    "size": 2916241
+    "name": "lotion-0.4.0-windows-x64-setup.exe",
+    "sha256": "4cbf0cc57cd2d6d12884ed4427f50829aa890acd1ef18f985619f2932d32533b",
+    "size": 2925519
   },
   "ubuntu": {
-    "name": "lotion-0.3.0-ubuntu-amd64.deb",
-    "sha256": "d50653885a623be4e03f0982d0e4bed4d96e29abb797c27822157c74f61d7a5f",
-    "size": 5591396
+    "name": "lotion-0.4.0-ubuntu-amd64.deb",
+    "sha256": "c2b919c8577a84a0b24993a45083ba076e655cefe3caf7afe8f4e648f9d8bd4a",
+    "size": 5599666
   },
-  "publishedAt": "2026-12-08T23:02:52Z"
+  "publishedAt": "2026-12-12T20:40:50Z"
 }
