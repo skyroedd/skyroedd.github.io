@@ -8,11 +8,24 @@
 // Filled in at build time (vite.config.ts) with every built file: each build
 // gets its own cache, and every screen (the note editor, the backup tools…)
 // opens offline even if it was never opened online first.
-const BUILD = 'a48d2a4e1120';
-const PRECACHE = ["./assets/Backups-Bq8mghzn.js","./assets/NoteEditor-CWr_fFL7.js","./assets/Wikireels-CEcwoxPV.css","./assets/Wikireels-snhHnLhQ.js","./assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2","./assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff","./assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff","./assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2","./assets/eb-garamond-latin-400-italic-CDFyLPXJ.woff","./assets/eb-garamond-latin-400-italic-DSEbMgZu.woff2","./assets/eb-garamond-latin-400-normal-BCNrxLz_.woff2","./assets/eb-garamond-latin-400-normal-maQnHeKB.woff","./assets/eb-garamond-latin-500-normal-DZU8xF9o.woff","./assets/eb-garamond-latin-500-normal-DehAIUv0.woff2","./assets/index-Bh1WHvRV.js","./assets/index-wkBr6FTK.css","./assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2","./assets/inter-cyrillic-wght-normal-DqGufNeO.woff2","./assets/inter-greek-ext-wght-normal-DlzME5K_.woff2","./assets/inter-greek-wght-normal-CkhJZR-_.woff2","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","./assets/rest-bell-BBydNSOU.mp3","./assets/rolldown-runtime-WkwZ5CU-.js","./assets/signing-DSEGVQE8.js"];
+const BUILD = 'ef0792c34bfb';
+const PRECACHE = ["./assets/Backups-DTyRyRZr.js","./assets/NoteEditor-CLUNVutb.js","./assets/Private-BOc5w3Rh.css","./assets/Private-CYBjNcUI.js","./assets/Wikireels-BuZTsDCt.js","./assets/Wikireels-CEcwoxPV.css","./assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2","./assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff","./assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff","./assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2","./assets/eb-garamond-latin-400-italic-CDFyLPXJ.woff","./assets/eb-garamond-latin-400-italic-DSEbMgZu.woff2","./assets/eb-garamond-latin-400-normal-BCNrxLz_.woff2","./assets/eb-garamond-latin-400-normal-maQnHeKB.woff","./assets/eb-garamond-latin-500-normal-DZU8xF9o.woff","./assets/eb-garamond-latin-500-normal-DehAIUv0.woff2","./assets/index-BLgf98BH.css","./assets/index-BXStnZRm.js","./assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2","./assets/inter-cyrillic-wght-normal-DqGufNeO.woff2","./assets/inter-greek-ext-wght-normal-DlzME5K_.woff2","./assets/inter-greek-wght-normal-CkhJZR-_.woff2","./assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2","./assets/inter-latin-wght-normal-Dx4kXJAl.woff2","./assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2","./assets/rest-bell-BBydNSOU.mp3","./assets/rolldown-runtime-XKyaHtl9.js","./assets/signing-Brgl3VLe.js","./assets/src-rMa_U_rU.js"];
 const CACHE = `beecastle-${BUILD}`;
+// Every page the build writes (scripts/prerender.mjs), so any address opens offline.
+// Kept under their file names, so a host that redirects /download never
+// leaves a redirected response in the cache.
+const PAGES = [
+  '/',
+  '/download.html',
+  '/backups.html',
+  '/wikireels.html',
+  '/lotion.html',
+  '/weak.html',
+  '/badreads.html',
+  '/404.html',
+];
 const SHELL = [
-  './',
+  ...PAGES,
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -45,15 +58,20 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/apps/')) return;
 
   if (request.mode === 'navigate') {
-    // Pages: network first so updates arrive; the cached shell when offline.
+    // Pages: network first so updates arrive; offline, the cached copy of that
+    // page, or else 404.html, which opens the app at any address.
+    const path = url.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+    const page = path === '' || path === '/index' ? '/' : `${path}.html`;
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          void caches.open(CACHE).then((cache) => cache.put('./', copy));
+          if (response.ok && !response.redirected && PAGES.includes(page)) {
+            const copy = response.clone();
+            void caches.open(CACHE).then((cache) => cache.put(page, copy));
+          }
           return response;
         })
-        .catch(() => caches.match('./')),
+        .catch(async () => (await caches.match(page)) || caches.match('/404.html')),
     );
     return;
   }

@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /lotion
+Disallow: /weak
+Disallow: /badreads
+Disallow: /settings
+Disallow: /apps/
+
+Sitemap: https://skyroedd.github.io/sitemap.xml
