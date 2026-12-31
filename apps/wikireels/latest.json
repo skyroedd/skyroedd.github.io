@@ -1,9 +1,9 @@
 {
   "app": "wikireels",
-  "versionName": "0.3.0",
-  "versionCode": 3000,
-  "apk": "wikireels-0.3.0.apk",
-  "sha256": "7dea813abb3562812ae891fd5bd8f6675e51f89a6b3f0ed5d43fe7a25e0b1a1e",
-  "size": 22943911,
-  "publishedAt": "2026-12-31T11:44:59Z"
+  "versionName": "0.4.0",
+  "versionCode": 4000,
+  "apk": "wikireels-0.4.0.apk",
+  "sha256": "c3312f994199a9698fb079cebbe833a09e16eabe2681e6585bc1172c92ad9379",
+  "size": 22948007,
+  "publishedAt": "2026-12-31T12:17:46Z"
 }
